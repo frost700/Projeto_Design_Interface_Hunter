@@ -1,4 +1,4 @@
-# Projeto_Design_Interface_Hunter
+# Projeto_Design_Interface_IA
 
 Projeto IA’s Modernas: ChatGpt, Gemini, Grok, Perplexity, Claude e DeepSeek
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#010440"/>
+      <stop offset="100%" stop-color="#3876F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="url(#g1)"/>
+  <circle cx="200" cy="125" r="54" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+  <circle cx="200" cy="125" r="24" fill="none" stroke="#3876F2" stroke-width="5"/>
+  <path d="M200 71 V179 M146 125 H254 M162 87 L238 163 M238 87 L162 163" stroke="#E6E6E9" stroke-width="4" stroke-linecap="round"/>
+  <text x="200" y="232" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">ChatGPT</text>
+  <text x="200" y="258" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#BFD6FF" text-anchor="middle">OpenAI</text>
+</svg>

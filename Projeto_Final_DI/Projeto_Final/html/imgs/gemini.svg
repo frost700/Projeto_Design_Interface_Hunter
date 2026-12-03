@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3084F2"/>
+      <stop offset="50%" stop-color="#765BD9"/>
+      <stop offset="100%" stop-color="#F25764"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="#101326"/>
+  <path d="M200 62 C205 105, 225 125, 268 130 C225 135, 205 155, 200 198 C195 155, 175 135, 132 130 C175 125, 195 105, 200 62 Z" fill="url(#g2)"/>
+  <text x="200" y="236" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">Gemini</text>
+  <text x="200" y="260" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#8CC4FF" text-anchor="middle">Google DeepMind</text>
+</svg>

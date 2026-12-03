@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" rx="20" fill="#F2EBDF"/>
+  <g stroke="#D97059" stroke-width="8" stroke-linecap="round">
+    <line x1="200" y1="72" x2="200" y2="178"/>
+    <line x1="147" y1="125" x2="253" y2="125"/>
+    <line x1="163" y1="88" x2="237" y2="162"/>
+    <line x1="237" y1="88" x2="163" y2="162"/>
+  </g>
+  <circle cx="200" cy="125" r="14" fill="#F2EBDF"/>
+  <text x="200" y="232" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="800" fill="#020426" text-anchor="middle">Claude</text>
+  <text x="200" y="258" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#B8533E" text-anchor="middle">Anthropic</text>
+</svg>

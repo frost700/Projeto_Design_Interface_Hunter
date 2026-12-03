@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4174D9"/>
+      <stop offset="100%" stop-color="#6393F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="url(#g6)"/>
+  <circle cx="200" cy="125" r="52" fill="#FFFFFF" fill-opacity="0.16"/>
+  <path d="M162 132 C175 102, 222 102, 238 130 C225 148, 182 152, 162 132 Z" fill="#FFFFFF"/>
+  <circle cx="215" cy="122" r="4" fill="#4174D9"/>
+  <text x="200" y="232" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF" text-anchor="middle">DeepSeek</text>
+  <text x="200" y="258" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#E9EEF2" text-anchor="middle">Open-Weights Reasoning</text>
+</svg>

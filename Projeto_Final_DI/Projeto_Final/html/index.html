@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal educativo sobre Inteligências Artificiais Modernas (ChatGPT, Gemini, Grok, Perplexity, Claude e DeepSeek), com comparativo, questionário e acessibilidade WCAG.">
+    <title>IA's Modernas — Guia, Comparativo e Acessibilidade</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Personalizado (carregado após o Bootstrap para sobrescrever estilos) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- LINK DE PULAR PARA O CONTEÚDO (WCAG 2.4.1) -->
+<a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+<!-- BARRA DE ACESSIBILIDADE -->
+<div class="accessibility-bar" role="region" aria-label="Controles de acessibilidade">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="accessibility-title">
+            <i class="fa-solid fa-universal-access" aria-hidden="true"></i>
+            Acessibilidade (WCAG 2.2)
+        </span>
+        <div class="accessibility-controls">
+            <button type="button" id="decreaseFont" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">
+                A-
+            </button>
+            <button type="button" id="resetFont" aria-label="Restaurar tamanho padrão da fonte" title="Fonte padrão">
+                A
+            </button>
+            <button type="button" id="increaseFont" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">
+                A+
+            </button>
+            <button type="button" id="contrastButton" aria-pressed="false" aria-label="Alternar modo de alto contraste">
+                <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+                <span>Alto Contraste</span>
+            </button>
+            <button type="button" id="themeButton" aria-pressed="false" aria-label="Alternar entre modo claro e escuro">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                <span id="themeButtonText">Modo Escuro</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MENU PRINCIPAL -->
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark main-navbar" aria-label="Navegação principal">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#inicio">
+                <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+                IA's Modernas
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menu"
+                    aria-controls="menu"
+                    aria-expanded="false"
+                    aria-label="Abrir menu de navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inteligencias">Explorar IAs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#comparativo">Comparativo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#questionario">Questionário</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#acessibilidade">WCAG</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                </ul>
+
+                <a href="login.html" class="btn btn-login ms-lg-3">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                    Login
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="conteudo-principal" tabindex="-1">
+
+<!-- HERO / INÍCIO -->
+<section id="inicio" class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-label">TECNOLOGIA, DESIGN &amp; INCLUSÃO</span>
+            <h1>
+                Descubra o universo das
+                <span>Inteligências Artificiais</span>
+            </h1>
+            <p>
+                Conheça as principais inteligências artificiais generativas de texto,
+                suas histórias, evoluções, vantagens, limitações e identidades visuais.
+                Descubra qual ferramenta é ideal para cada objetivo.
+            </p>
+            <div class="hero-actions">
+                <a href="#inteligencias" class="btn btn-primary-custom">
+                    Explorar ferramentas
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a href="#questionario" class="btn btn-outline-hero">
+                    Fazer teste de recomendação
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- APRESENTAÇÃO / CARTÕES EXPLICATIVOS -->
+<section class="section container" id="sobre">
+    <div class="section-heading">
+        <span>CONHECIMENTO</span>
+        <h2>Sobre o projeto</h2>
+    </div>
+
+    <p class="section-description">
+        O portal <strong>IA's Modernas</strong> foi desenvolvido com foco em usabilidade (Heurísticas de Nielsen),
+        experiência do usuário (UX/UI) e acessibilidade digital conforme a Lei Brasileira de Inclusão (Lei nº 13.146/2015)
+        e as diretrizes WCAG 2.2, apresentando de forma clara as principais plataformas de IA da atualidade.
+    </p>
+
+    <div class="info-grid">
+        <article class="info-card">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            <h3>História e Evolução</h3>
+            <p>Conheça os fundadores, a linha do tempo e o propósito de criação de cada modelo.</p>
+        </article>
+
+        <article class="info-card">
+            <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+            <h3>Análise Comparativa</h3>
+            <p>Avalie pontos fortes, limitações e casos de uso recomendados para cada tarefa.</p>
+        </article>
+
+        <article class="info-card">
+            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+            <h3>Identidade e Psicologia</h3>
+            <p>Explore as paletas de cores oficiais extraídas no Adobe Color e Stitch com contraste acessível.</p>
+        </article>
+    </div>
+</section>
+
+<!-- CARROSSEL DE IMAGENS -->
+<section class="section carousel-section" aria-label="Destaques visuais das inteligências artificiais">
+    <div class="container">
+        <div class="section-heading">
+            <span>DESTAQUES</span>
+            <h2>Ecossistema das IAs Modernas</h2>
+            <p>Navegue pelos slides para visualizar as plataformas em destaque.</p>
+        </div>
+
+        <div id="iaCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#iaCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Panorama da Inteligência Artificial"></button>
+                <button type="button" data-bs-target="#iaCarousel" data-bs-slide-to="1" aria-label="Slide 2: Google Gemini"></button>
+                <button type="button" data-bs-target="#iaCarousel" data-bs-slide-to="2" aria-label="Slide 3: Anthropic Claude"></button>
+                <button type="button" data-bs-target="#iaCarousel" data-bs-slide-to="3" aria-label="Slide 4: Perplexity AI"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://static.cryptobriefing.com/wp-content/uploads/2025/12/17125110/58be783c-afbd-40b3-8fa2-728cb9f0e9f8-800x420.jpg"
+                         data-fallback="imgs/banner-ia.svg"
+                         class="d-block w-100 carousel-image"
+                         alt="Representação visual de redes neurais e inteligência artificial generativa moderna">
+                    <div class="carousel-caption">
+                        <h3>O futuro da inteligência artificial</h3>
+                        <p>Conheça as tecnologias de linguagem que estão transformando estudos, trabalho e programação.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="https://cdn.mos.cms.futurecdn.net/tPaXZKTqk5zPfsts3KgBQo.jpg"
+                         data-fallback="imgs/banner-gemini.svg"
+                         class="d-block w-100 carousel-image"
+                         alt="Interface e identidade visual do Google Gemini">
+                    <div class="carousel-caption">
+                        <h3>Multimodalidade e Produtividade</h3>
+                        <p>Explore como o Google Gemini integra texto, código e ecossistema em nuvem.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="https://hub.asimov.academy/wp-content/uploads/2025/07/claude-logo-and-app.webp"
+                         data-fallback="imgs/banner-claude.svg"
+                         class="d-block w-100 carousel-image"
+                         alt="Logotipo e interface do assistente Claude da Anthropic">
+                    <div class="carousel-caption">
+                        <h3>Análise Profunda e Escrita</h3>
+                        <p>Conheça o Claude e outras ferramentas especializadas em raciocínio e revisão.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="https://uploads.letsmoney.com.br/2025/09/perplexity-reproducao.jpg"
+                         data-fallback="imgs/banner-perplexity.svg"
+                         class="d-block w-100 carousel-image"
+                         alt="Tela de pesquisa com fontes do Perplexity AI">
+                    <div class="carousel-caption">
+                        <h3>Pesquisa com Fontes Verificáveis</h3>
+                        <p>Descubra motores de resposta como o Perplexity para buscas acadêmicas e factuais.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#iaCarousel" data-bs-slide="prev" aria-label="Slide anterior">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#iaCarousel" data-bs-slide="next" aria-label="Próximo slide">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- PESQUISA E ABAS DE IAs -->
+<section id="inteligencias" class="section container">
+    <div class="section-heading">
+        <span>FERRAMENTAS</span>
+        <h2>Explore as inteligências artificiais</h2>
+        <p>Pesquise pelo nome ou selecione uma aba para visualizar detalhes, história e paleta de cores.</p>
+    </div>
+
+    <div class="search-area">
+        <label for="searchIA" class="visually-hidden">Pesquisar inteligência artificial por nome ou característica</label>
+        <input type="search"
+               id="searchIA"
+               class="form-control"
+               placeholder="Pesquisar IA (ex: ChatGPT, Gemini, Claude, pesquisa, código)...">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    </div>
+
+    <!-- ABAS INTERATIVAS (SEM REDIRECIONAMENTO DE PÁGINA) -->
+    <div class="ia-tabs" role="tablist" aria-label="Lista de inteligências artificiais">
+        <button type="button" class="ia-tab active" data-ia="chatgpt" role="tab" id="tab-chatgpt" aria-controls="iaContent" aria-selected="true">
+            ChatGPT
+        </button>
+        <button type="button" class="ia-tab" data-ia="gemini" role="tab" id="tab-gemini" aria-controls="iaContent" aria-selected="false">
+            Gemini
+        </button>
+        <button type="button" class="ia-tab" data-ia="grok" role="tab" id="tab-grok" aria-controls="iaContent" aria-selected="false">
+            Grok
+        </button>
+        <button type="button" class="ia-tab" data-ia="perplexity" role="tab" id="tab-perplexity" aria-controls="iaContent" aria-selected="false">
+            Perplexity
+        </button>
+        <button type="button" class="ia-tab" data-ia="claude" role="tab" id="tab-claude" aria-controls="iaContent" aria-selected="false">
+            Claude
+        </button>
+        <button type="button" class="ia-tab" data-ia="deepseek" role="tab" id="tab-deepseek" aria-controls="iaContent" aria-selected="false">
+            DeepSeek
+        </button>
+    </div>
+
+    <!-- PAINEL DE CONTEÚDO DA ABA SELECIONADA -->
+    <div id="iaContent" class="ia-content" role="tabpanel" aria-labelledby="tab-chatgpt">
+        <div class="ia-profile">
+            <div class="ia-profile-image">
+                <img id="iaImage"
+                     src="imgs/chatgpt.svg"
+                     alt="Logotipo e identidade visual do ChatGPT">
+            </div>
+
+            <div class="ia-profile-text">
+                <span id="iaCategory">ASSISTENTE DE INTELIGÊNCIA ARTIFICIAL</span>
+                <h3 id="iaName" class="ia-title">ChatGPT</h3>
+                <p id="iaMeta" class="ia-meta"><strong>Criador:</strong> OpenAI • <strong>Lançamento:</strong> Novembro de 2022 • <strong>Melhor para:</strong> Versatilidade, escrita e programação</p>
+
+                <p id="iaDescription">
+                    Desenvolvido pela OpenAI, o ChatGPT é uma ferramenta de inteligência artificial voltada à conversação,
+                    produção de textos, explicações e auxílio em diferentes atividades.
+                </p>
+
+                <h4>História e evolução</h4>
+                <p id="iaHistory">
+                    Lançado publicamente em novembro de 2022, o ChatGPT popularizou o uso de modelos de linguagem em conversas
+                    com usuários. Desde então, recebeu atualizações multimodais e novas capacidades de raciocínio.
+                </p>
+
+                <div class="advantages-grid">
+                    <div>
+                        <h5><i class="fa-solid fa-circle-check text-success-icon" aria-hidden="true"></i> Pontos positivos</h5>
+                        <ul id="iaPros">
+                            <li>Auxílio na produção e revisão de textos.</li>
+                            <li>Explicação didática de conceitos complexos.</li>
+                            <li>Suporte avançado à programação.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h5><i class="fa-solid fa-circle-exclamation text-warning-icon" aria-hidden="true"></i> Limitações</h5>
+                        <ul id="iaCons">
+                            <li>Pode apresentar alucinações ou informações incorretas.</li>
+                            <li>Necessita de conferência humana das respostas.</li>
+                            <li>Recursos avançados variam conforme o plano.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="palette-area">
+                    <h5>Paleta visual oficial da ferramenta (Adobe Color)</h5>
+                    <div id="iaPalette" class="color-palette" aria-label="Amostras de cores da identidade visual"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p id="searchMessage" class="search-message" role="status" aria-live="polite"></p>
+</section>
+
+<!-- TABELA COMPARATIVA -->
+<section id="comparativo" class="section comparison-section">
+    <div class="container">
+        <div class="section-heading">
+            <span>ANÁLISE</span>
+            <h2>Comparativo entre as ferramentas</h2>
+            <p>Cada inteligência artificial possui pontos fortes específicos conforme a necessidade da tarefa.</p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table comparison-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Ferramenta</th>
+                        <th scope="col">Empresa / Origem</th>
+                        <th scope="col">Principais Aplicações</th>
+                        <th scope="col">Diferencial</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ChatGPT</strong></td>
+                        <td>OpenAI (2022)</td>
+                        <td>Textos, programação, brainstorming e explicações</td>
+                        <td>Assistente generalista e versátil</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gemini</strong></td>
+                        <td>Google (2023)</td>
+                        <td>Pesquisa, produtividade, documentos e multimodalidade</td>
+                        <td>Integração nativa com ecossistema Google</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Grok</strong></td>
+                        <td>xAI (2023)</td>
+                        <td>Conversação e acompanhamento de temas em tempo real</td>
+                        <td>Integração direta com a plataforma X</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Perplexity</strong></td>
+                        <td>Perplexity AI (2022)</td>
+                        <td>Pesquisa acadêmica, factual e consulta de fontes</td>
+                        <td>Respostas acompanhadas de citações e links</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Claude</strong></td>
+                        <td>Anthropic (2023)</td>
+                        <td>Análise de longos documentos, escrita natural e código</td>
+                        <td>Alta precisão textual e janela de contexto ampla</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DeepSeek</strong></td>
+                        <td>DeepSeek (2023)</td>
+                        <td>Raciocínio lógico, matemática e programação</td>
+                        <td>Modelos eficientes com pesos abertos (open-weights)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="table-note">
+            Observação: as funcionalidades e limites de uso variam conforme as atualizações e planos disponibilizados por cada desenvolvedora.
+        </p>
+    </div>
+</section>
+
+<!-- QUESTIONÁRIO INTERATIVO -->
+<section id="questionario" class="section container">
+    <div class="section-heading">
+        <span>DESCUBRA</span>
+        <h2>Qual IA combina com seu objetivo?</h2>
+        <p>Responda às 3 perguntas abaixo para receber uma recomendação personalizada.</p>
+    </div>
+
+    <form id="quizForm" class="quiz-card">
+        <label for="objective">1. Qual é o seu principal objetivo?</label>
+        <select id="objective" class="form-select" required>
+            <option value="">Selecione uma opção</option>
+            <option value="text">Produzir textos, resumos e estudar</option>
+            <option value="research">Pesquisar informações com fontes confiáveis</option>
+            <option value="code">Programar e resolver problemas lógicos</option>
+            <option value="analysis">Analisar documentos extensos e PDFs</option>
+            <option value="current">Acompanhar assuntos atuais e notícias</option>
+        </select>
+
+        <label for="experience">2. Qual é seu nível de experiência com IA?</label>
+        <select id="experience" class="form-select" required>
+            <option value="">Selecione uma opção</option>
+            <option value="beginner">Iniciante</option>
+            <option value="intermediate">Intermediário</option>
+            <option value="advanced">Avançado</option>
+        </select>
+
+        <label for="priority">3. O que você mais valoriza na ferramenta?</label>
+        <select id="priority" class="form-select" required>
+            <option value="">Selecione uma opção</option>
+            <option value="simplicity">Facilidade de utilização e integração</option>
+            <option value="sources">Referências e citações verificáveis</option>
+            <option value="reasoning">Raciocínio aprofundado e análise</option>
+            <option value="versatility">Versatilidade para várias tarefas</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary-custom mt-4">
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+            Ver recomendação
+        </button>
+
+        <div id="quizResult" class="quiz-result" role="region" aria-live="polite"></div>
+    </form>
+</section>
+
+<!-- ACESSIBILIDADE WCAG & PSICOLOGIA DAS CORES -->
+<section id="acessibilidade" class="section accessibility-section">
+    <div class="container">
+        <div class="section-heading">
+            <span>INCLUSÃO DIGITAL &amp; LBI</span>
+            <h2>Acessibilidade (WCAG 2.2) e Psicologia das Cores</h2>
+        </div>
+
+        <div class="info-grid">
+            <article class="info-card">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                <h3>1. Perceptível</h3>
+                <p>Contraste mínimo de 4.5:1 (WCAG AA), textos alternativos em imagens e suporte a alto contraste.</p>
+            </article>
+
+            <article class="info-card">
+                <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+                <h3>2. Operável</h3>
+                <p>Navegação completa via teclado (Tab/Setas nas abas), foco visível e link para pular ao conteúdo.</p>
+            </article>
+
+            <article class="info-card">
+                <i class="fa-solid fa-book" aria-hidden="true"></i>
+                <h3>3. Compreensível</h3>
+                <p>Hierarquia semântica clara, linguagem objetiva, rótulos explícitos e feedback imediato em formulários.</p>
+            </article>
+
+            <article class="info-card">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                <h3>4. Robusto</h3>
+                <p>HTML5 semântico e atributos ARIA compatíveis com leitores de tela e diferentes dispositivos.</p>
+            </article>
+        </div>
+
+        <p class="section-description mt-4">
+            Baseado na paleta <strong>Stitch</strong> (tons de violeta <code>#6254D9</code>, azul profundo e superfícies neutras),
+            o projeto aplica a psicologia das cores associada à tecnologia, inovação e confiança, garantindo conforto visual
+            em conformidade com a <strong>Lei Brasileira de Inclusão (Lei nº 13.146/2015)</strong>.
+        </p>
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="section container">
+    <div class="section-heading">
+        <span>FALE CONOSCO</span>
+        <h2>Entre em contato</h2>
+        <p>Envie sugestões, dúvidas ou comentários sobre o projeto.</p>
+    </div>
+
+    <form id="contactForm" class="contact-form">
+        <label for="name">Nome completo</label>
+        <input type="text" id="name" class="form-control" placeholder="Digite seu nome" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" class="form-control" placeholder="Digite seu e-mail" required>
+
+        <label for="subject">Assunto</label>
+        <input type="text" id="subject" class="form-control" placeholder="Assunto da mensagem" required>
+
+        <label for="message">Mensagem</label>
+        <textarea id="message" class="form-control" rows="5" placeholder="Digite sua mensagem" required></textarea>
+
+        <button type="submit" class="btn btn-primary-custom mt-3">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            Enviar mensagem
+        </button>
+
+        <p id="contactFeedback" role="status" aria-live="polite"></p>
+    </form>
+</section>
+
+<!-- REFERÊNCIAS -->
+<section id="referencias" class="section references-section">
+    <div class="container">
+        <div class="section-heading">
+            <span>FONTES</span>
+            <h2>Referências e ferramentas</h2>
+        </div>
+
+        <ul class="reference-list">
+            <li>
+                BRASIL. <strong>Lei nº 13.146, de 6 de julho de 2015</strong>. Institui a Lei Brasileira de Inclusão da Pessoa com Deficiência (Estatuto da Pessoa com Deficiência).
+            </li>
+            <li>
+                <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">
+                    W3C — Web Content Accessibility Guidelines (WCAG) 2.2
+                </a>
+            </li>
+            <li>
+                <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener noreferrer">
+                    NIELSEN, Jakob — 10 Usability Heuristics for User Interface Design (Nielsen Norman Group)
+                </a>
+            </li>
+            <li>
+                GARRETT, Jesse James. <em>The Elements of User Experience: User-Centered Design for the Web and Beyond</em>. 2. ed. New Riders, 2010.
+            </li>
+            <li>
+                WHEELER, Alina. <em>Designing Brand Identity: An Essential Guide for the Whole Branding Team</em>. 5. ed. Wiley, 2017.
+            </li>
+            <li>
+                <strong>Ferramentas aplicadas:</strong> HTML5, CSS3, JavaScript (ES6+), Bootstrap 5.3, Font Awesome, Google Stitch, Adobe Color e Visual Studio Code.
+            </li>
+        </ul>
+    </div>
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="footer">
+    <div class="container">
+        <h3>IA's Modernas</h3>
+        <p>
+            Projeto acadêmico desenvolvido para a disciplina de Desenvolvimento de Interfaces (2/2026) — CEUB.
+        </p>
+
+        <div class="footer-links">
+            <a href="#inicio">Início</a>
+            <a href="#inteligencias">Inteligências Artificiais</a>
+            <a href="#comparativo">Comparativo</a>
+            <a href="#acessibilidade">Acessibilidade</a>
+            <a href="#referencias">Referências</a>
+            <a href="login.html">Área de Login</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 — Projeto acadêmico de Desenvolvimento de Interfaces. Todos os direitos reservados.
+        </p>
+    </div>
+</footer>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript Principal (carregado ao final do body para garantir DOM pronto) -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
